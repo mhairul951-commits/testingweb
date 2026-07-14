@@ -1,0 +1,1421 @@
+
+
+Index · HTML
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistem Absensi Siswa</title>
+ 
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background-image: url('poto_sma.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    margin:0;
+}
+ 
+.container{
+    width: 50%;
+    max-width: 600px;
+    margin: 30px auto;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(15px);
+    padding: 25px;
+    border-radius: 20px;
+}
+ 
+.container.lebar{
+    max-width: 900px;
+}
+ 
+h1,h2{
+    text-align:center;
+}
+ 
+input,select,button{
+    width:100%;
+    padding:12px;
+    margin:5px 0;
+    box-sizing:border-box;
+    border:none;
+    border-radius:12px;
+    font-size:15px;
+}
+ 
+button{
+    background:linear-gradient(
+        135deg,
+        #0d6efd,
+        #4facfe
+    );
+    color:white;
+    border:none;
+    cursor:pointer;
+    border-radius:12px;
+    font-weight:bold;
+    padding:12px;
+}
+ 
+button:hover{
+    background:#0056b3;
+}
+ 
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+    animation:fadeIn 1.5s ease;
+}
+ 
+th,td{
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:center;
+}
+ 
+th{
+    background:#007bff;
+    color:white;
+}
+ 
+#halamanSiswa,
+#halamanGuru{
+    display:none;
+}
+ 
+h1,h2,h3 { margin:0;}
+ 
+center{
+    margin-top: 20px;
+}
+ 
+h1{
+    color:white;
+    font-size:48px;
+    font-weight:bold;
+    text-shadow:0 4px 15px rgba(0,0,0,0.8);
+    margin-bottom:5px;
+ 
+    position:relative;
+    overflow:hidden;
+}
+ 
+h1::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:50%;
+    height:100%;
+    background:linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,0.8),
+        transparent
+    );
+    animation:kilat 3s infinite;
+}
+ 
+@keyframes kilat{
+    0%{
+        left:-100%;
+    }
+ 
+    100%{
+        left:150%;
+    }
+}
+ 
+h2{
+    color: #f8fafc;
+    font-size: 28px;
+    font-weight: 600;
+    text-shadow: 0 3px 10px rgba(0,0,0,0.8);
+    margin-bottom: 5px;
+}
+ 
+h3{
+    display:block;
+    text-align:center;
+    color:white;
+    font-size:20px;
+    font-weight:400;
+    background:rgba(41,25,25,0.15);
+    backdrop-filter:blur(10px);
+    padding:8px 20px;
+    border-radius:30px;
+    border:1px solid rgba(255,255,255,0.3);
+    margin-top:10px;
+}
+ 
+.header-sekolah{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    padding:20px 40px;
+}
+ 
+.logo{
+    width:170px;
+    height:170px;
+    object-fit:contain;
+    filter:drop-shadow(0 5px 15px rgb(2, 1, 3));
+}
+ 
+.judul{
+    text-align:center;
+}
+ 
+.reset-btn{
+    background:#dc3545;
+}
+ 
+.reset-btn:hover{
+    background:#b02a37;
+}
+ 
+.header-sekolah{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:25px;
+    margin-top:25px;
+    margin-bottom:20px;
+}
+ 
+.reset-btn{
+    background:#dc3545;
+}
+ 
+.reset-btn:hover{
+    background:#bb2d3b;
+}
+ 
+/* ANIMASI MASUK */
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+ 
+/* ANIMASI LOGO */
+@keyframes logoZoom{
+    from{
+        transform:scale(0.8);
+    }
+    to{
+        transform:scale(1);
+    }
+}
+ 
+/* ANIMASI JUDUL */
+@keyframes slideKanan{
+    from{
+        opacity:0;
+        transform:translateX(-50px);
+    }
+    to{
+        opacity:1;
+        transform:translateX(0);
+    }
+}
+ 
+.container{
+    animation:fadeIn 1s ease;
+}
+ 
+.logo{
+    animation:logoZoom 1s ease;
+}
+ 
+.judul{
+    animation:slideKanan 1.2s ease;
+}
+ 
+button{
+    transition:0.3s;
+}
+ 
+button:hover{
+    transform:translateY(-3px);
+}
+ 
+h1,h2,h3{
+    text-align:center;
+}
+ 
+.card-title{
+    text-align:center;
+    color:white;
+    font-size:20px;
+    font-weight:bold;
+    margin-bottom:20px;
+    letter-spacing:2px;
+}
+ 
+.row{
+    display:flex;
+    gap:10px;
+}
+ 
+.row div{
+    flex:1;
+}
+ 
+label{
+    color:white;
+    display:block;
+    margin-bottom:5px;
+    font-weight:bold;
+}
+ 
+input:focus,
+select:focus{
+    outline:none;
+    transform:scale(1.02);
+    box-shadow:0 0 15px rgba(0,123,255,0.5);
+}
+ 
+th,td{
+    border:2px solid #e4dede;
+    padding:8px;
+    text-align:center;
+    white-space:nowrap;
+}
+ 
+/* ====== TABEL MAPEL (GAYA SIMARI) ====== */
+.tabel-wrap{
+    background:rgba(255,255,255,0.9);
+    border-radius:14px;
+    padding:10px;
+    margin-top:15px;
+    overflow-x:auto;
+}
+ 
+.tabel-wrap table th{
+    background:#0d6efd;
+    color:white;
+}
+ 
+.tabel-wrap table td{
+    color:#222;
+}
+ 
+.btn-presensi{
+    background:linear-gradient(135deg,#6f42c1,#8e5bf0);
+    padding:8px 14px;
+    width:auto;
+    font-size:13px;
+    display:inline-block;
+}
+ 
+.btn-presensi:hover{
+    background:#5a34a3;
+    transform:translateY(-2px);
+}
+ 
+/* ====== MODAL PRESENSI ====== */
+.modal-overlay{
+    display:none;
+    position:fixed;
+    top:0;left:0;
+    width:100%;height:100%;
+    background:rgba(0,0,0,0.6);
+    z-index:999;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    box-sizing:border-box;
+}
+ 
+.modal-overlay.aktif{
+    display:flex;
+}
+ 
+.modal-box{
+    background:white;
+    width:100%;
+    max-width:750px;
+    max-height:88vh;
+    overflow-y:auto;
+    border-radius:16px;
+    padding:25px;
+    position:relative;
+    animation:fadeIn 0.35s ease;
+}
+ 
+.modal-box h2{
+    color:#0d6efd;
+    text-shadow:none;
+    text-align:left;
+    font-size:22px;
+}
+ 
+.modal-box label{
+    color:#333;
+}
+ 
+.modal-close{
+    position:absolute;
+    top:15px;
+    right:15px;
+    width:auto;
+    padding:6px 14px;
+    background:#dc3545;
+    font-size:14px;
+}
+ 
+.modal-close:hover{
+    background:#b02a37;
+}
+ 
+.badge{
+    padding:4px 10px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:bold;
+    color:white;
+}
+ 
+.badge-hadir{ background:#198754; }
+.badge-izin{ background:#0dcaf0; color:#003; }
+.badge-sakit{ background:#ffc107; color:#332701; }
+.badge-alpha{ background:#dc3545; }
+ 
+.modal-box hr{
+    margin:20px 0;
+    border:none;
+    border-top:1px solid #eee;
+}
+ 
+.modal-box h3{
+    text-align:left;
+    color:#333;
+    background:none;
+    padding:0;
+    border:none;
+    font-size:17px;
+    margin-bottom:10px;
+}
+ 
+/* ====== PANEL BUKA SESI (GURU) ====== */
+.sesi-panel{
+    background:rgba(255,255,255,0.95);
+    border-radius:14px;
+    padding:15px 20px;
+    margin-top:20px;
+    text-align:left;
+}
+ 
+.sesi-panel h3{
+    color:#0d6efd;
+    margin-bottom:10px;
+}
+ 
+.sesi-panel label{
+    color:#333;
+}
+ 
+.sesi-panel table{
+    margin-top:15px;
+}
+ 
+.sesi-panel table td{
+    color:#222;
+}
+ 
+.tutup-btn{
+    background:#6c757d;
+    width:auto;
+    padding:6px 12px;
+    font-size:13px;
+}
+ 
+.tutup-btn:hover{
+    background:#565e64;
+}
+ 
+/* ====== INFO SESI DI MODAL SISWA ====== */
+.info-sesi{
+    background:#eef4ff;
+    border:1px solid #cfe0ff;
+    border-radius:12px;
+    padding:15px;
+    margin-top:15px;
+    text-align:left;
+    color:#222;
+}
+ 
+.info-sesi p{
+    margin:6px 0;
+}
+ 
+</style>
+</head>
+<body>
+ 
+<div class="header-sekolah">
+ 
+    <img src="LOGO_123.png" class="logo">
+ 
+    <div class="judul">
+        <h1>SMA NEGERI 1 KUSAN HILIR</h1>
+        <h2>PRESENSI SISWA MIPA DAN IPS</h2>
+        <h3>Jl. Kusuma Negara Desa Kampung Baru</h3>
+    </div>
+ 
+</div>
+<!-- LOGIN -->
+<div class="container" id="halamanLogin">
+    <h2>LOGIN</h2>
+ 
+    <select id="role">
+        <option value="siswa">Login Siswa</option>
+        <option value="guru">Login Guru</option>
+    </select>
+ 
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+ 
+    <button onclick="login()">Login</button>
+ 
+    <button onclick="bukaRegister()" style="background:#198754;">
+        📝 Daftar Akun Siswa
+    </button>
+ 
+    <hr>
+ 
+    <div style="display:none;">
+    Username guru: guru<br>
+    Password: 123
+    </div>
+ 
+    <p style="
+text-align:center;
+color:white;
+font-size:14px;
+font-style:italic;
+font-weight:300;
+letter-spacing:4px;
+text-transform:uppercase;
+margin-bottom:20px;
+">
+Developed | by M. Hairul Jesri
+</p>
+ 
+</div>
+ 
+<!-- REGISTRASI AKUN SISWA -->
+<div class="container" id="halamanRegister" style="display:none;">
+    <h2>DAFTAR AKUN SISWA</h2>
+ 
+    <select id="regKelas" onchange="tampilkanNamaRegister()">
+        <option value="">Pilih Kelas</option>
+        <option>MIPA X</option>
+        <option>MIPA XI</option>
+        <option>MIPA XII</option>
+        <option>IPS X</option>
+        <option>IPS XI</option>
+        <option>IPS XII</option>
+    </select>
+ 
+    <select id="regNama">
+        <option value="">Pilih Kelas dulu</option>
+    </select>
+ 
+    <input type="text" id="regUsername" placeholder="Buat Username">
+    <input type="password" id="regPassword" placeholder="Buat Password">
+    <input type="password" id="regKonfirmasi" placeholder="Konfirmasi Password">
+ 
+    <div id="regPesan" style="
+        display:none;
+        background:#fff3cd;
+        color:#856404;
+        padding:10px;
+        border-radius:10px;
+        text-align:center;
+        font-weight:bold;
+        margin:10px 0;">
+    </div>
+ 
+    <button onclick="daftarAkun()" style="background:#198754;">
+        Daftar
+    </button>
+ 
+    <button onclick="tutupRegister()" style="background:#6c757d;">
+        Kembali ke Login
+    </button>
+</div>
+ 
+<!-- HALAMAN SISWA (GAYA SIMARI) -->
+<div class="container lebar" id="halamanSiswa">
+    <div class="card-title">
+        🎓 Presensi Kuliah / Mata Pelajaran
+    </div>
+ 
+    <p id="salamSiswa" style="text-align:center;color:white;font-size:16px;font-weight:bold;margin-bottom:15px;"></p>
+ 
+    <div id="daftarMapelWrap" class="tabel-wrap" style="display:none;">
+        <table>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Mata Pelajaran</th>
+                    <th>Kelas</th>
+                    <th>Status Sesi</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="daftarMapel"></tbody>
+        </table>
+    </div>
+ 
+    <button onclick="logout()" style="margin-top:15px;">
+        Logout
+    </button>
+</div>
+ 
+<!-- HALAMAN GURU -->
+<div class="container lebar" id="halamanGuru">
+    <h2>DATA PRESENSI SISWA</h2>
+ 
+    <div class="sesi-panel">
+        <h3>🔓 Buka Sesi Presensi</h3>
+ 
+        <div class="row">
+            <div>
+                <label>Kelas</label>
+                <select id="sesiKelas" onchange="isiSesiMapel()">
+                    <option value="">Pilih Kelas</option>
+                    <option>MIPA X</option>
+                    <option>MIPA XI</option>
+                    <option>MIPA XII</option>
+                    <option>IPS X</option>
+                    <option>IPS XI</option>
+                    <option>IPS XII</option>
+                </select>
+            </div>
+            <div>
+                <label>Mata Pelajaran</label>
+                <select id="sesiMapel">
+                    <option value="">Pilih Kelas dulu</option>
+                </select>
+            </div>
+        </div>
+ 
+        <div class="row">
+            <div>
+                <label>Pertemuan Ke</label>
+                <input type="number" id="sesiPertemuan" min="1" placeholder="Contoh: 1">
+            </div>
+            <div>
+                <label>Tanggal</label>
+                <input type="date" id="sesiTanggal">
+            </div>
+        </div>
+ 
+        <div class="row">
+            <div>
+                <label>Waktu</label>
+                <input type="time" id="sesiWaktu">
+            </div>
+            <div style="display:flex;align-items:flex-end;">
+                <button onclick="bukaSesi()">Buka Presensi</button>
+            </div>
+        </div>
+ 
+        <table>
+            <thead>
+                <tr>
+                    <th>Kelas</th>
+                    <th>Mata Pelajaran</th>
+                    <th>Pertemuan</th>
+                    <th>Tanggal</th>
+                    <th>Waktu</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="daftarSesiAktif">
+                <tr><td colspan="6">Belum ada sesi presensi yang dibuka</td></tr>
+            </tbody>
+        </table>
+    </div>
+ 
+    <table>
+        <thead>
+            <tr>
+                <th>Nama</th>
+                <th>Kelas</th>
+                <th>Tanggal</th>
+                <th>Mata Pelajaran</th>
+                <th>Pertemuan</th>
+                <th>Waktu</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+ 
+        <tbody id="dataAbsensi"></tbody>
+    </table>
+ 
+    <br>
+ 
+<br><br>
+    <button onclick="downloadData()">
+        Download Data Absensi
+    </button>
+ 
+    <button onclick="logout()">
+        Logout
+    </button>
+ 
+    <button class="reset-btn" onclick="resetAbsensi()">
+        Reset Semua Absensi
+    </button>
+</div>
+ 
+<!-- MODAL DAFTAR PRESENSI PER MAPEL (GAYA SIMARI) -->
+<div class="modal-overlay" id="modalPresensi">
+    <div class="modal-box">
+        <button class="modal-close" onclick="tutupModal()">✕ Tutup</button>
+ 
+        <h2 id="modalJudul">Daftar Presensi</h2>
+        <p id="modalSubjudul" style="color:#666;margin-top:-10px;"></p>
+ 
+        <table>
+            <thead>
+                <tr>
+                    <th>Pertemuan Ke</th>
+                    <th>Tanggal</th>
+                    <th>Waktu</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="modalIsi">
+                <tr><td colspan="4">Belum ada data presensi</td></tr>
+            </tbody>
+        </table>
+ 
+        <hr>
+ 
+        <h3>📝 Konfirmasi Presensi</h3>
+ 
+        <div id="modalInfoSesi" class="info-sesi" style="display:none;">
+            <p>📅 <strong>Pertemuan Ke:</strong> <span id="infoPertemuan">-</span></p>
+            <p>🗓️ <strong>Tanggal:</strong> <span id="infoTanggal">-</span></p>
+            <p>⏰ <strong>Waktu:</strong> <span id="infoWaktu">-</span></p>
+        </div>
+ 
+        <div id="modalFormKonfirmasi" style="display:none;">
+            <label>Status Kehadiran</label>
+            <select id="modalStatus">
+                <option>Hadir</option>
+                <option>Izin</option>
+                <option>Sakit</option>
+            </select>
+ 
+            <button onclick="simpanAbsensiModal()">
+                Konfirmasi Presensi
+            </button>
+        </div>
+ 
+        <div id="modalPesan" style="
+            display:none;
+            background:#fff3cd;
+            color:#856404;
+            padding:10px;
+            border-radius:10px;
+            text-align:center;
+            font-weight:bold;
+            margin:10px 0;">
+        </div>
+    </div>
+</div>
+ 
+ 
+<script>
+ 
+let dataAbsensi = JSON.parse(localStorage.getItem("absensi")) || [];
+ 
+// sesi presensi yang dibuka guru: { "kelas||mapel": {kelas,mapel,pertemuan,tanggal,waktu,terbuka} }
+let sesiPresensi = JSON.parse(localStorage.getItem("sesiPresensi")) || {};
+ 
+// akun siswa yang sudah terdaftar: [{kelas, nama, username, password}]
+let akunSiswa = JSON.parse(localStorage.getItem("akunSiswa")) || [];
+ 
+// data siswa yang sedang login (diisi otomatis dari akun)
+let siswaLogin = { kelas:"", nama:"" };
+ 
+// menyimpan konteks mapel yang sedang dibuka di modal
+let modalAktif = { kelas:"", nama:"", mapel:"" };
+ 
+function kunciSesi(kelas, mapel){
+    return kelas + "||" + mapel;
+}
+ 
+function simpanSesi(){
+    localStorage.setItem("sesiPresensi", JSON.stringify(sesiPresensi));
+}
+ 
+function simpanAkunSiswa(){
+    localStorage.setItem("akunSiswa", JSON.stringify(akunSiswa));
+}
+ 
+const dataSiswa = {
+ 
+    "MIPA X": [
+        "====================",
+        "M. Hairul Jesri",
+        "Muldiabdullah",
+        "yaya",
+        "hikamah",
+        "sakka",
+        "ayudiah",
+        "Saripudin",
+        "Lisa Mahdalena",
+        "cinta Agustina",
+        "rahmat Agustiannur",
+        "Ariffurahman",
+        "Citra",
+        "Dzulkifli",
+        "Dewi"
+    ],
+ 
+    "MIPA XI": [
+        "====================",
+        "Eko Sulistyo",
+        "Fajar Rahman",
+        "Gina Amalia",
+        "Annisa Tri Noveanna",
+        "Dimas Nugroho",
+        "Elsya Alyani",
+        "Jumiati Norhasanah",
+        "Lisdawati",
+        "Muhammad Ali Zainal",
+        "Muhammad Daffa Alfin Nabil",
+        "Nayla Muna",
+        "Nor Latifah Azizah",
+        "Qori Ifthikaar Shadiq Fauza",
+        "Ratu Aqilah Lim Su Been",
+        "Hani"
+    ],
+ 
+    "MIPA XII": [
+        "====================",
+        "Indra Wijaya",
+        "Joko Prihatin",
+        "Kartika",
+        "Mustika",
+        "Muhammad Akbar",
+        "Salsabila Putri",
+        "Aldi Saputra",
+        "Nisa Rahmah",
+        "Fahri Ramadhan",
+        "Ayu Lestari",
+        "M. Iqbal",
+        "Wulan Sari",
+        "Rangga Pratama",
+        "Zahra Aulia",
+        "Yusuf Hidayat",
+        "Tiara Maharani",
+        "Ilham Maulana",
+        "Fitri Handayani",
+        "Dwi Kurniawan"
+    ],
+ 
+    "IPS X": [
+        "====================",
+        "Azzam Fauzi",
+        "Salma Nurfadilah",
+        "Kevin Pratama",
+        "Nurfitriani",
+        "Alfin Maulana",
+        "Siska Wulandari",
+        "Rian Saputra",
+        "Khairunnisa",
+        "Fikri Hidayat",
+        "Aulia Rahma",
+        "Daffa Ramadhan",
+        "Putri Ayuningtyas",
+        "Rizal Firmansyah",
+        "Desi Kartika",
+        "Wahyu Nugroho",
+        "Lina Komariah",
+        "Maya Dianti",
+        "Nanda Aulia"
+    ],
+ 
+    "IPS XI": [
+        "====================",
+        "Hafiz Rahman",
+        "Melati Sari",
+        "Yoga Prasetyo",
+        "Annisa Zahra",
+        "Gilang Ramadhan",
+        "Rika Anggraini",
+        "Bayu Saputra",
+        "Dewi Lestari",
+        "Ferdiansyah",
+        "Nadia Putri",
+        "Rendy Kurniawan",
+        "Elsa Maharani",
+        "M. Fikri",
+        "Indah Permata",
+        "Tegar Wijaya",
+        "Putra Srigar",
+        "Rina Maryam",
+        "Salsa Dianty"
+    ],
+ 
+    "IPS XII": [
+        "====================",
+        "Rafi Hidayat",
+        "Putri Amelia",
+        "Galang Prakoso",
+        "Syifa Nabila",
+        "Aditiya Nugraha",
+        "Nuraini",
+        "Bima Arya",
+        "Rina Marlina",
+        "Dimas Saputra",
+        "Laila Safitri",
+        "Vino Pratama",
+        "Citra Dewi",
+        "Rio Alamsyah",
+        "Anisa Putri",
+        "Fariz Maulana",
+        "Tono Wijaya",
+        "Wahyu Saputro",
+        "Yuni Komariah"
+    ]
+};
+ 
+// ====== REGISTRASI AKUN SISWA ======
+function tampilkanNamaRegister(){
+ 
+    let kelas = document.getElementById("regKelas").value;
+    let namaSelect = document.getElementById("regNama");
+ 
+    namaSelect.innerHTML = '<option value="">Pilih Nama Siswa</option>';
+ 
+    if(!dataSiswa[kelas]) return;
+ 
+    dataSiswa[kelas].forEach(function(siswa){
+ 
+        // lewati baris pemisah "===="
+        if(siswa.startsWith("=")) return;
+ 
+        // sembunyikan nama yang sudah punya akun terdaftar
+        let sudahDaftar = akunSiswa.some(a =>
+            a.kelas === kelas && a.nama === siswa
+        );
+ 
+        if(sudahDaftar) return;
+ 
+        namaSelect.innerHTML += `<option value="${siswa}">${siswa}</option>`;
+    });
+}
+ 
+function bukaRegister(){
+    document.getElementById("halamanLogin").style.display = "none";
+    document.getElementById("halamanRegister").style.display = "block";
+}
+ 
+function tutupRegister(){
+    document.getElementById("halamanRegister").style.display = "none";
+    document.getElementById("halamanLogin").style.display = "block";
+ 
+    document.getElementById("regKelas").value = "";
+    document.getElementById("regNama").innerHTML = '<option value="">Pilih Kelas dulu</option>';
+    document.getElementById("regUsername").value = "";
+    document.getElementById("regPassword").value = "";
+    document.getElementById("regKonfirmasi").value = "";
+    document.getElementById("regPesan").style.display = "none";
+}
+ 
+function daftarAkun(){
+ 
+    let kelas = document.getElementById("regKelas").value;
+    let nama = document.getElementById("regNama").value;
+    let username = document.getElementById("regUsername").value.trim();
+    let password = document.getElementById("regPassword").value;
+    let konfirmasi = document.getElementById("regKonfirmasi").value;
+ 
+    let pesan = document.getElementById("regPesan");
+    pesan.style.background = "#fff3cd";
+    pesan.style.color = "#856404";
+ 
+    if(kelas=="" || nama=="" || username=="" || password=="" || konfirmasi==""){
+        pesan.innerHTML = "⚠ Lengkapi semua data terlebih dahulu!";
+        pesan.style.display = "block";
+        return;
+    }
+ 
+    if(password !== konfirmasi){
+        pesan.innerHTML = "⚠ Konfirmasi password tidak cocok!";
+        pesan.style.display = "block";
+        return;
+    }
+ 
+    let usernameDipakai = akunSiswa.some(a => a.username === username)
+        || username === "guru";
+ 
+    if(usernameDipakai){
+        pesan.innerHTML = "⚠ Username sudah dipakai, gunakan username lain!";
+        pesan.style.display = "block";
+        return;
+    }
+ 
+    let namaSudahDaftar = akunSiswa.some(a =>
+        a.kelas === kelas && a.nama === nama
+    );
+ 
+    if(namaSudahDaftar){
+        pesan.innerHTML = "⚠ Nama ini sudah memiliki akun!";
+        pesan.style.display = "block";
+        return;
+    }
+ 
+    akunSiswa.push({
+        kelas: kelas,
+        nama: nama,
+        username: username,
+        password: password
+    });
+ 
+    simpanAkunSiswa();
+ 
+    alert("Akun berhasil dibuat! Silakan login menggunakan username & password kamu.");
+    tutupRegister();
+}
+ 
+// Daftar mata pelajaran per jurusan (MIPA / IPS)
+function daftarMapelKelas(kelas){
+ 
+    if(kelas.includes("MIPA")){
+        return ["Matematika","Fisika","Kimia","Biologi"];
+    }
+ 
+    if(kelas.includes("IPS")){
+        return ["Ekonomi","Geografi","Sosiologi","Sejarah"];
+    }
+ 
+    return [];
+}
+ 
+// ====== PANEL GURU: BUKA / TUTUP SESI PRESENSI ======
+function isiSesiMapel(){
+ 
+    let kelas = document.getElementById("sesiKelas").value;
+    let mapelSelect = document.getElementById("sesiMapel");
+ 
+    mapelSelect.innerHTML = '<option value="">Pilih Mata Pelajaran</option>';
+ 
+    daftarMapelKelas(kelas).forEach(function(mapel){
+        mapelSelect.innerHTML += `<option>${mapel}</option>`;
+    });
+}
+ 
+function bukaSesi(){
+ 
+    let kelas = document.getElementById("sesiKelas").value;
+    let mapel = document.getElementById("sesiMapel").value;
+    let pertemuan = document.getElementById("sesiPertemuan").value;
+    let tanggal = document.getElementById("sesiTanggal").value;
+    let waktu = document.getElementById("sesiWaktu").value;
+ 
+    if(kelas=="" || mapel=="" || pertemuan=="" || tanggal=="" || waktu==""){
+        alert("Lengkapi semua data sesi terlebih dahulu!");
+        return;
+    }
+ 
+    let key = kunciSesi(kelas, mapel);
+ 
+    sesiPresensi[key] = {
+        kelas: kelas,
+        mapel: mapel,
+        pertemuan: pertemuan,
+        tanggal: tanggal,
+        waktu: waktu,
+        terbuka: true
+    };
+ 
+    simpanSesi();
+    renderSesiAktif();
+ 
+    alert("Sesi presensi " + mapel + " (" + kelas + ") berhasil dibuka!");
+ 
+    document.getElementById("sesiPertemuan").value = "";
+    document.getElementById("sesiTanggal").value = "";
+    document.getElementById("sesiWaktu").value = "";
+}
+ 
+function tutupSesi(key){
+ 
+    if(!confirm("Tutup sesi presensi ini?")) return;
+ 
+    delete sesiPresensi[key];
+    simpanSesi();
+    renderSesiAktif();
+}
+ 
+function renderSesiAktif(){
+ 
+    let tbody = document.getElementById("daftarSesiAktif");
+    let entri = Object.entries(sesiPresensi).filter(([k, s]) => s.terbuka);
+ 
+    if(entri.length === 0){
+        tbody.innerHTML = `<tr><td colspan="6">Belum ada sesi presensi yang dibuka</td></tr>`;
+        return;
+    }
+ 
+    tbody.innerHTML = "";
+ 
+    entri.forEach(([key, sesi]) => {
+        tbody.innerHTML += `
+            <tr>
+                <td>${sesi.kelas}</td>
+                <td>${sesi.mapel}</td>
+                <td>${sesi.pertemuan}</td>
+                <td>${sesi.tanggal}</td>
+                <td>${sesi.waktu}</td>
+                <td><button class="tutup-btn" onclick="tutupSesi('${key}')">Tutup</button></td>
+            </tr>
+        `;
+    });
+}
+ 
+function login(){
+ 
+    let role = document.getElementById("role").value;
+    let username = document.getElementById("username").value.trim();
+    let password = document.getElementById("password").value;
+ 
+    if(role=="siswa"){
+ 
+        let akun = akunSiswa.find(a =>
+            a.username === username && a.password === password
+        );
+ 
+        if(akun){
+            siswaLogin = { kelas: akun.kelas, nama: akun.nama };
+ 
+            document.getElementById("halamanLogin").style.display="none";
+            document.getElementById("halamanSiswa").style.display="block";
+ 
+            document.getElementById("salamSiswa").innerText =
+                "Halo, " + akun.nama + " — Kelas " + akun.kelas;
+ 
+            tampilkanDaftarMapel();
+        } else {
+            alert("Username atau Password Salah! Belum punya akun? Klik Daftar Akun Siswa.");
+        }
+    }
+ 
+    else if(role=="guru" && username=="guru" && password=="123"){
+        document.getElementById("halamanLogin").style.display="none";
+        document.getElementById("halamanGuru").style.display="block";
+ 
+        tampilkanData();
+        renderSesiAktif();
+    }
+ 
+    else{
+        alert("Username atau Password Salah!");
+    }
+}
+ 
+// ====== TABEL DAFTAR MAPEL (GAYA SIMARI) ======
+function tampilkanDaftarMapel(){
+ 
+    let kelas = siswaLogin.kelas;
+    let nama = siswaLogin.nama;
+    let wrap = document.getElementById("daftarMapelWrap");
+    let tbody = document.getElementById("daftarMapel");
+ 
+    tbody.innerHTML = "";
+ 
+    if(kelas=="" || nama==""){
+        wrap.style.display = "none";
+        return;
+    }
+ 
+    let mapelList = daftarMapelKelas(kelas);
+ 
+    mapelList.forEach(function(mapel, index){
+ 
+        let sesi = sesiPresensi[kunciSesi(kelas, mapel)];
+        let statusSesi;
+ 
+        if(sesi && sesi.terbuka){
+ 
+            let sudahIsi = dataAbsensi.some(item =>
+                item.nama === nama &&
+                item.kelas === kelas &&
+                item.mapel === mapel &&
+                item.pertemuan === sesi.pertemuan
+            );
+ 
+            statusSesi = sudahIsi
+                ? `<span class="badge badge-hadir">✔ Sudah Presensi (Pertemuan ${sesi.pertemuan})</span>`
+                : `<span style="color:#198754;font-weight:bold;">🟢 Terbuka - Pertemuan ${sesi.pertemuan}</span>`;
+        } else {
+            statusSesi = `<span style="color:#888;">🔴 Belum dibuka guru</span>`;
+        }
+ 
+        tbody.innerHTML += `
+            <tr>
+                <td>${index + 1}</td>
+                <td style="text-align:left;">${mapel}</td>
+                <td>${kelas}</td>
+                <td>${statusSesi}</td>
+                <td>
+                    <button class="btn-presensi" onclick="bukaModal('${mapel}')">
+                        Isi Presensi
+                    </button>
+                </td>
+            </tr>
+        `;
+    });
+ 
+    wrap.style.display = "block";
+}
+ 
+function badgeStatus(status){
+ 
+    if(status === "Belum ada"){
+        return `<span style="color:#888;">Belum ada</span>`;
+    }
+ 
+    let kelasBadge = {
+        "Hadir":"badge-hadir",
+        "Izin":"badge-izin",
+        "Sakit":"badge-sakit",
+        "Alpha":"badge-alpha"
+    }[status] || "badge-hadir";
+ 
+    return `<span class="badge ${kelasBadge}">${status}</span>`;
+}
+ 
+// ====== MODAL PRESENSI PER MAPEL ======
+function bukaModal(mapel){
+ 
+    let kelas = siswaLogin.kelas;
+    let nama = siswaLogin.nama;
+ 
+    modalAktif = { kelas:kelas, nama:nama, mapel:mapel };
+ 
+    document.getElementById("modalJudul").innerText = mapel;
+    document.getElementById("modalSubjudul").innerText =
+        nama + " — " + kelas;
+ 
+    renderModalIsi();
+    renderStatusSesiModal();
+ 
+    document.getElementById("modalPresensi").classList.add("aktif");
+}
+ 
+function renderStatusSesiModal(){
+ 
+    let sesi = sesiPresensi[kunciSesi(modalAktif.kelas, modalAktif.mapel)];
+ 
+    let infoSesi = document.getElementById("modalInfoSesi");
+    let formKonfirmasi = document.getElementById("modalFormKonfirmasi");
+    let pesan = document.getElementById("modalPesan");
+ 
+    pesan.style.display = "none";
+    pesan.style.background = "#fff3cd";
+    pesan.style.color = "#856404";
+ 
+    // Sesi belum dibuka guru
+    if(!sesi || !sesi.terbuka){
+        infoSesi.style.display = "none";
+        formKonfirmasi.style.display = "none";
+ 
+        pesan.innerHTML = "⏳ Sesi presensi untuk mata pelajaran ini belum dibuka oleh guru.";
+        pesan.style.display = "block";
+        return;
+    }
+ 
+    // Tampilkan info sesi yang sedang dibuka guru
+    document.getElementById("infoPertemuan").innerText = sesi.pertemuan;
+    document.getElementById("infoTanggal").innerText = sesi.tanggal;
+    document.getElementById("infoWaktu").innerText = sesi.waktu;
+    infoSesi.style.display = "block";
+ 
+    // Cek apakah siswa sudah presensi di pertemuan ini
+    let sudahIsi = dataAbsensi.some(item =>
+        item.nama === modalAktif.nama &&
+        item.kelas === modalAktif.kelas &&
+        item.mapel === modalAktif.mapel &&
+        item.pertemuan === sesi.pertemuan
+    );
+ 
+    if(sudahIsi){
+        formKonfirmasi.style.display = "none";
+        pesan.innerHTML = "✅ Anda sudah presensi pada pertemuan ini.";
+        pesan.style.background = "#d4edda";
+        pesan.style.color = "#155724";
+        pesan.style.display = "block";
+    } else {
+        formKonfirmasi.style.display = "block";
+        document.getElementById("modalStatus").value = "Hadir";
+    }
+}
+ 
+function renderModalIsi(){
+ 
+    let tbody = document.getElementById("modalIsi");
+ 
+    let riwayat = dataAbsensi.filter(item =>
+        item.nama === modalAktif.nama &&
+        item.kelas === modalAktif.kelas &&
+        item.mapel === modalAktif.mapel
+    ).sort((a,b) => Number(a.pertemuan) - Number(b.pertemuan));
+ 
+    if(riwayat.length === 0){
+        tbody.innerHTML = `<tr><td colspan="4">Belum ada data presensi</td></tr>`;
+        return;
+    }
+ 
+    tbody.innerHTML = "";
+ 
+    riwayat.forEach(item => {
+        tbody.innerHTML += `
+            <tr>
+                <td>${item.pertemuan}</td>
+                <td>${item.tanggal}</td>
+                <td>${item.waktu}</td>
+                <td>${badgeStatus(item.status)}</td>
+            </tr>
+        `;
+    });
+}
+ 
+function tutupModal(){
+    document.getElementById("modalPresensi").classList.remove("aktif");
+}
+ 
+function simpanAbsensiModal(){
+ 
+    // ambil ulang data sesi dari storage supaya selalu sinkron dengan guru
+    let sesi = sesiPresensi[kunciSesi(modalAktif.kelas, modalAktif.mapel)];
+    let pesan = document.getElementById("modalPesan");
+ 
+    if(!sesi || !sesi.terbuka){
+        pesan.style.background = "#fff3cd";
+        pesan.style.color = "#856404";
+        pesan.innerHTML = "⏳ Sesi presensi sudah ditutup oleh guru.";
+        pesan.style.display = "block";
+        renderStatusSesiModal();
+        return;
+    }
+ 
+    let status = document.getElementById("modalStatus").value;
+ 
+    let sudahAbsen = dataAbsensi.some(item =>
+        item.nama === modalAktif.nama &&
+        item.kelas === modalAktif.kelas &&
+        item.mapel === modalAktif.mapel &&
+        item.pertemuan === sesi.pertemuan
+    );
+ 
+    if(sudahAbsen){
+        renderStatusSesiModal();
+        return;
+    }
+ 
+    dataAbsensi.push({
+        nama: modalAktif.nama,
+        kelas: modalAktif.kelas,
+        tanggal: sesi.tanggal,
+        mapel: modalAktif.mapel,
+        pertemuan: sesi.pertemuan,
+        waktu: sesi.waktu,
+        status: status
+    });
+ 
+    localStorage.setItem(
+        "absensi",
+        JSON.stringify(dataAbsensi)
+    );
+ 
+    renderModalIsi();
+    renderStatusSesiModal();
+    tampilkanDaftarMapel(); // refresh status sesi di tabel
+}
+ 
+function tampilkanData(){
+ 
+    let tbody = document.getElementById("dataAbsensi");
+ 
+    tbody.innerHTML="";
+ 
+    dataAbsensi.forEach((item,index)=>{
+ 
+        tbody.innerHTML += `
+        <tr>
+            <td>${item.nama}</td>
+            <td>${item.kelas}</td>
+            <td>${item.tanggal}</td>
+            <td>${item.mapel}</td>
+            <td>${item.pertemuan}</td>
+            <td>${item.waktu}</td>
+            <td>${item.status}</td>
+        </tr>
+        `;
+    });
+}
+ 
+function resetAbsensi(){
+ 
+    if(confirm("Yakin ingin menghapus semua data absensi?")){
+ 
+        localStorage.removeItem("absensi");
+ 
+        dataAbsensi = [];
+ 
+        tampilkanData();
+ 
+        alert("Semua data absensi berhasil dihapus");
+    }
+}
+ 
+function logout(){
+    location.reload();
+}
+ 
+function downloadData(){
+ 
+    let isi = "Nama\tKelas\tTanggal\tMapel\tPertemuan\tWaktu\tStatus\n";
+ 
+    dataAbsensi.forEach(item => {
+        isi += `${item.nama}\t${item.kelas}\t${item.tanggal}\t${item.mapel}\t${item.pertemuan}\t${item.waktu}\t${item.status}\n`;
+    });
+ 
+    let blob = new Blob([isi], {
+        type: "application/vnd.ms-excel"
+    });
+ 
+    let a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "Data_Absensi.xls";
+    a.click();
+}
+ 
+</script>
+ 
+</body>
+</html>
+ 
+
+
